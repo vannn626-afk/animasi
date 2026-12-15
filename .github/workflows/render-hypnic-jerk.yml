@@ -1,0 +1,41 @@
+name: Render 3D MP4 (/zach-d-films Hypnic Jerk)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hypnic-jerk-3d
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies (Three.js, Playwright, FFmpeg)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+          pip install numpy scipy soundfile
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Render 3D WebGL & Compress Final MP4 (30-50MB)
+        env:
+          WORKERS: 4
+          GL: swiftshader
+        run: bash render_now.sh
+
+      - name: Upload Finished 3D MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: hypnic-jerk-3d-mp4
+          path: hypnic-jerk-3d/hypnic-jerk-3d.mp4
