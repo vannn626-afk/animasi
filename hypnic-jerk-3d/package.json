@@ -1,0 +1,14 @@
+{
+  "name": "hypnic-jerk-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stills": "GL=swiftshader node render.mjs stills 1.5,14.0,29.5,39.0,48.5 stills",
+    "render": "bash render_now.sh"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "playwright": "^1.49.0",
+    "@fontsource/montserrat": "^5.1.0"
+  }
+}
