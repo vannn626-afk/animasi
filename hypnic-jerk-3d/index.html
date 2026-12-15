@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Hypnic Jerk — /zach-d-films 3D Explainer</title>
+<style>
+  @font-face {
+    font-family: 'Cap';
+    src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+  }
+  html, body {
+    margin: 0; background: #07090f; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  }
+  body.preview-mode {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; gap: 14px;
+  }
+  #stage { position: relative; width: 720px; height: 1280px; background: #000; }
+  body.preview-mode #stage {
+    transform-origin: top center;
+    border-radius: 22px; overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12);
+  }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 36px; right: 36px; top: 968px; text-align: center;
+    font: 700 46px/1.12 'Cap', 'Montserrat', Arial, sans-serif;
+    color: #fff; letter-spacing: -0.3px;
+    text-shadow: 0 0 3px rgba(0,0,0,.75), 0 4px 12px rgba(0,0,0,.75), 0 0 24px rgba(0,0,0,.4);
+    -webkit-text-stroke: 1px rgba(0,0,0,.35);
+    pointer-events: none;
+  }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud {
+    position: fixed; left: 16px; top: 12px; color: rgba(255,255,255,.65);
+    font: 12px monospace; pointer-events: none; z-index: 20;
+  }
+  #controls {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    width: min(92vw, 440px); padding: 12px 16px; border-radius: 18px;
+    background: rgba(18, 22, 34, .82); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.14); color: #fff;
+    display: flex; flex-direction: column; gap: 8px; z-index: 30;
+  }
+  #controls .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #controls button {
+    border: 0; border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: 13px;
+    background: #fff; color: #0b0d14; cursor: pointer;
+  }
+  #controls input[type=range] { width: 100%; accent-color: #38bdf8; }
+  #controls span { font-size: 12px; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="fade"></div><div id="cap"></div></div>
+<div id="hud"></div>
+<div id="controls" style="display:none">
+  <input id="seek" type="range" min="0" max="55.1" step="0.033" value="0">
+  <div class="row">
+    <button id="playBtn">Putar + Voiceover</button>
+    <span id="timeLabel">00:00.0 / 00:55.1</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
